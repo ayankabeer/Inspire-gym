@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSPIRE FITNESS | LAHORE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Oswald:wght@700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #FFD700;
+            --black: #000000;
+            --white: #ffffff;
+            --gray: #111111;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        body { background: var(--black); color: var(--white); overflow-x: hidden; min-height: 100vh; }
+
+        /* Navbar */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 15px 8%; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 22px; color: var(--white); text-decoration: none; font-weight: 700; }
+        .logo span { color: var(--primary); }
+        .nav-right .loc-btn { color: black; background: var(--primary); text-decoration: none; font-weight: 900; font-size: 11px; padding: 12px 20px; border-radius: 4px; text-transform: uppercase; }
+
+        /* Hero Section - FIXED IMAGE FROM PREVIOUS PREVIEW */
+        .hero {
+            height: 100vh; width: 100%; position: relative; display: flex; align-items: center; padding: 0 8%;
+            background: #000; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            /* Wahi image jo upar dikhayi thi */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            z-index: 1;
+            animation: zoomEffect 20s infinite alternate;
+        }
+        @keyframes zoomEffect {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content { position: relative; z-index: 5; max-width: 800px; color: white; }
+        .hero-tag { color: var(--primary); font-size: 14px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+        .hero-content h1 { font-family: 'Oswald', sans-serif; font-size: clamp(45px, 8vw, 90px); font-weight: 900; line-height: 0.9; text-transform: uppercase; margin-bottom: 30px; }
+        .cta-btn { background: var(--primary); color: black; padding: 20px 45px; text-decoration: none; font-weight: 900; text-transform: uppercase; border-radius: 4px; display: inline-block; transition: 0.3s; }
+        .cta-btn:hover { background: white; transform: translateY(-5px); }
+
+        /* Services Section */
+        .services { padding: 100px 8%; background: var(--gray); position: relative; z-index: 10; }
+        .services-title { font-family: 'Oswald', sans-serif; font-size: 40px; font-weight: 900; text-transform: uppercase; margin-bottom: 50px; border-left: 6px solid var(--primary); padding-left: 20px; }
+        .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; }
+        .service-card { background: #1a1a1a; padding: 40px 20px; text-align: center; border-radius: 10px; border: 1px solid #333; transition: 0.4s; }
+        .service-card:hover { border-color: var(--primary); transform: translateY(-10px); }
+        .service-card i { font-size: 35px; color: var(--primary); margin-bottom: 20px; }
+        .service-card h3 { font-size: 16px; font-weight: 700; text-transform: uppercase; }
+
+        /* Map Section */
+        .map-section { padding: 100px 8%; background: var(--white); color: var(--black); position: relative; z-index: 10; }
+        .map-container { width: 100%; height: 450px; border-radius: 15px; overflow: hidden; margin-bottom: 50px; border: 1px solid #ddd; }
+        .location-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; }
+        .detail-card h4 { font-family: 'Oswald', sans-serif; font-size: 24px; font-weight: 900; margin-bottom: 15px; border-left: 4px solid var(--primary); padding-left: 10px; }
+        .detail-card p { font-size: 18px; font-weight: 700; color: #333; }
+
+        /* WhatsApp */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; width: 65px; height: 65px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 35px; z-index: 1001; text-decoration: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        footer { padding: 50px; text-align: center; background: #000; color: #555; font-size: 14px; border-top: 1px solid #111; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 55px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">INSPIRE<span> FITNESS</span></a>
+        <div class="nav-right">
+            <a href="#map" class="loc-btn">VIEW LOCATION</a>
+        </div>
+    </nav>
+
+    <a href="https://wa.me/923314365822" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <span class="hero-tag">LAHORE • GULBERG III</span>
+            <h1>UNLEASH THE<br>BEAST WITHIN<br><span style="color: var(--primary);">YOURSELF.</span></h1>
+            <a href="https://wa.me/923314365822" class="cta-btn">START TRANSFORMATION</a>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2 class="services-title" data-aos="fade-right">OUR SERVICES</h2>
+        <div class="service-grid">
+            <div class="service-card" data-aos="zoom-in"><i class="fas fa-dumbbell"></i><h3>Weight Training</h3></div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-child"></i><h3>Aerobics</h3></div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-bicycle"></i><h3>Cardio</h3></div>
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="300"><i class="fas fa-user-ninja"></i><h3>Personal Training</h3></div>
+        </div>
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="map-container" data-aos="zoom-in">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.3282276532457!2d74.34685!3d31.51138!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzHCsDMwJzQxLjAiTiA3NMKwMjAnNDguNyJF!5e0!3m2!1sen!2spk!4v1700000000000" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="location-details">
+            <div class="detail-card" data-aos="fade-up">
+                <h4>LOCATION</h4>
+                <p>Basement of H Super Mart, MM Alam Rd, Gulberg III, Lahore.</p>
+            </div>
+            <div class="detail-card" data-aos="fade-up" data-aos-delay="100">
+                <h4>TIMINGS</h4>
+                <p>Mon - Sat: OPEN 24 HOURS<br><span style="color:red">Sunday: CLOSED</span></p>
+            </div>
+            <div class="detail-card" data-aos="fade-up" data-aos-delay="200">
+                <h4>CONTACT</h4>
+                <p>WhatsApp: 0331 4365822</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 INSPIRE FITNESS GYM LAHORE. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>
